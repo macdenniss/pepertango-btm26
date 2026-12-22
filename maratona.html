@@ -153,12 +153,12 @@
 
 <header>
   <div class="barra">
-    <a class="logo" href="https://pepertango.com" aria-label="PeperTango — home"><span class="p">PEPER</span><span class="t">TANGO</span></a>
+    <a class="logo" href="https://www.pepertango.com/" target="_top" aria-label="PeperTango — home"><span class="p">PEPER</span><span class="t">TANGO</span></a>
     <nav aria-label="Navigazione principale">
-      <a class="nascondi" href="https://pepertango.com">Home</a>
-      <a class="shop nascondi" href="https://www.pepertango.com/#shop">Shop Online</a>
+      <a class="nascondi" href="https://www.pepertango.com/" target="_top">Home</a>
+      <!-- SHOP_ENABLED: restore <a class="shop nascondi" href="https://www.pepertango.com/#shop" target="_top">Shop Online</a> -->
       <a class="attivo" href="#inizio" aria-current="page">Maratona Tango Piccante</a>
-      <a class="nascondi" href="https://brutiatangofest27.pepertango.com/">Brutia Tango Fest</a>
+      <a class="nascondi" href="https://brutiatangofest27.pepertango.com/" target="_top" rel="noopener">Brutia Tango Fest</a>
       <a class="nascondi" href="mailto:pepertango@gmail.com">Contatti</a>
     </nav>
   </div>
@@ -205,7 +205,7 @@
   <div class="footer-dentro">
     <span class="logo"><span class="p">PEPER</span><span class="t">TANGO</span></span>
     <p>Maratona Tango Piccante · 10–13 giugno 2027 · Maratea</p>
-    <a href="https://pepertango.com">pepertango.com</a>
+    <a href="https://www.pepertango.com/" target="_top">pepertango.com</a>
   </div>
 </footer>
 
@@ -235,7 +235,8 @@
   aggiorna();
   setInterval(aggiorna, 1000);
 
-  document.getElementById("btn-calendario").addEventListener("click", function(){
+  var btnCalendario = document.getElementById("btn-calendario");
+  if (btnCalendario) btnCalendario.addEventListener("click", function(){
     var ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",

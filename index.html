@@ -14,6 +14,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Luckiest+Guy&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     /* ============================================================
@@ -121,7 +122,7 @@
     /* ============================================================
        HERO
     ============================================================ */
-    .hero {
+    .hero-legacy {
       min-height: 75vh; padding-top: 108px;
       background-color: var(--bg);
       background-image:
@@ -139,7 +140,7 @@
       padding-left: 6%; padding-right: 5%;
       position: relative; overflow: hidden;
     }
-    .hero::before { display: none; }
+    .hero-legacy::before { display: none; }
     .hero-eyebrow {
       font-family: 'Patrick Hand', cursive;
       font-size: 15px; color: var(--accent);
@@ -1319,7 +1320,7 @@
       display: none;
       flex-direction: column; justify-content: center; align-items: center;
       gap: 5px; width: 40px; height: 40px;
-      background: none; border: 2px solid #fff; border-radius: 6px;
+      background: none; border: 2px solid #222; border-radius: 6px;
       cursor: pointer; padding: 6px;
     }
     .nav-hamburger span {
@@ -1367,7 +1368,7 @@
       .nav-hamburger { display: flex; }
 
       /* HERO */
-      .hero {
+      .hero-legacy {
         padding-top: 100px; padding-left: 5%; padding-right: 5%;
         min-height: auto; padding-bottom: 60px;
       }
@@ -1422,6 +1423,9 @@
 
       /* CONTATTI */
       .contatti-section { padding: 48px 4%; }
+      .contatti-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contatti-form-wrap { transform: none; padding: 24px 18px; }
+      .c-input, .c-textarea { font-size: 16px; }
 
       /* FOOTER */
       footer { padding: 40px 4% 24px; }
@@ -1480,7 +1484,7 @@
       body { padding-top: 0; }
 
       /* Hero adjustments */
-      .hero { padding-top: 90px; padding-left: 5%; padding-right: 5%; padding-bottom: 50px; }
+      .hero-legacy { padding-top: 90px; padding-left: 5%; padding-right: 5%; padding-bottom: 50px; }
       .hero-hl { font-size: clamp(2rem, 11vw, 2.8rem); line-height: 1.2; }
       .hero-sub { font-size: 0.95rem; line-height: 1.5; margin-top: 1.2rem; }
       .hero-actions { gap: 0.8rem; margin-top: 1.8rem; }
@@ -1853,16 +1857,39 @@
       #cartDrawer { width: 100%; right: -100vw; border-left: none; border-top: 3px solid var(--fg); }
       #cartDrawer.open { right: 0; }
     }
-  .page{padding-top:100px} #page-home{padding-top:88px}</style>
+    .page{padding-top:88px}
+    #page-home, #page-mtp27 { padding-top: 88px; }
+    .embed-page { width: 100%; }
+    .embed-page .embed-body { min-height: 40vh; }
+    #page-home .embed-body { background: #fff7e8; }
+    body.shop-disabled .shop-entry,
+    body.shop-disabled #page-shop,
+    body.shop-disabled #cartOverlay,
+    body.shop-disabled #cartDrawer,
+    body.shop-disabled #productModal,
+    body.shop-disabled #checkoutModal,
+    body.shop-disabled #sizeGuideModal { display: none !important; }
+    .privacy-section { padding: 48px 5% 80px; max-width: 1000px; margin: 0 auto; background: #fff; }
+    .privacy-section h1 { font-family: 'Kalam', cursive; font-size: 2.5rem; font-weight: 700; color: var(--fg); margin-bottom: 30px; }
+    .privacy-section h3 { font-family: 'Kalam', cursive; font-size: 1.4rem; color: var(--fg); margin-top: 30px; margin-bottom: 15px; }
+    .privacy-section a { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 768px) {
+      .page, #page-home, #page-mtp27 { padding-top: 64px; }
+      .nav-drawer { top: 64px; }
+      .privacy-section { padding: 32px 5% 56px; }
+      .privacy-section h1 { font-size: 2rem; }
+    }
+  </style>
 </head>
-<body>
+<body class="shop-disabled">
 
   <!-- NAV -->
   <nav>
     <a href="#" onclick="showPage('home');return false;" class="nav-brand"><img src="logo_pepertango.png" alt="PeperTango"></a>
     <ul class="nav-links">
       <li><a href="#" onclick="showPage('home');return false;" data-page="home">Home</a></li>
-      <li><a href="#" onclick="showPage('shop');return false;" data-page="shop">Shop Online</a></li>
+      <!-- SHOP_ENABLED: to re-enable, set SHOP_ENABLED = true, remove body.shop-disabled, unhide .shop-entry, restore footer Shop link, and uncomment shop scripts -->
+      <li class="shop-entry" hidden><a href="#" onclick="showPage('shop');return false;" data-page="shop">Shop Online</a></li>
       <li><a href="#" onclick="showPage('mtp27');return false;" data-page="mtp27">Maratona Tango Piccante</a></li>
       <li><a href="https://brutiatangofest27.pepertango.com/">Brutia Tango Fest</a></li>
       <li><a href="#" onclick="showPage('contatti');return false;" data-page="contatti">Contatti</a></li>
@@ -1874,7 +1901,7 @@
   </nav>
   <div class="nav-drawer" id="navDrawer">
     <a href="#" onclick="showPage('home');toggleMenu();return false;">Home</a>
-    <a href="#" onclick="showPage('shop');toggleMenu();return false;" class="drawer-shop">Shop Online</a>
+    <a href="#" onclick="showPage('shop');toggleMenu();return false;" class="drawer-shop shop-entry" hidden>Shop Online</a>
     <a href="#" onclick="showPage('mtp27');toggleMenu();return false;">Maratona Tango Piccante</a>
     <a href="https://brutiatangofest27.pepertango.com/">Brutia Tango Fest</a>
     <a href="#" onclick="showPage('contatti');toggleMenu();return false;">Contatti</a>
@@ -1884,12 +1911,12 @@
   <main id="contenuto">
   <!-- PAGE: HOME -->
   <div class="page active" id="page-home">
-    <iframe src="home.html?v=20261223" title="PeperTango" style="width:100%;height:calc(100vh - 70px);border:0;display:block"></iframe>
+    <div class="embed-page" id="embed-home" data-embed-src="home.html?v=20261223"></div>
   </div><!-- /page-home -->
 
   <!-- PAGE: MTP27 -->
   <div class="page" id="page-mtp27">
-    <iframe src="maratona.html?v=20261223" title="Maratona Tango Piccante" style="width:100%;height:calc(100vh - 70px);border:0;display:block" loading="lazy"></iframe>
+    <div class="embed-page" id="embed-mtp27" data-embed-src="maratona.html?v=20261223"></div>
   </div><!-- /page-mtp27 -->
 
   <!-- PAGE: SHOP -->
@@ -2006,19 +2033,21 @@
       <div class="contatti-form-wrap reveal d2">
         <h3>Scrivici</h3>
         <p>Ti risponderemo entro 24 ore</p>
-        <div class="c-field"><label>Nome</label><input type="text" class="c-input" placeholder="Il tuo nome"></div>
-        <div class="c-field"><label>Email</label><input type="email" class="c-input" placeholder="tua@email.it"></div>
-        <div class="c-field"><label>Oggetto</label>
-          <select class="c-input" style="cursor:pointer">
-            <option>Informazioni sui festival</option>
-            <option>Iscrizione MTP27</option>
-            <option>Iscrizione Brutia</option>
-            <option>Ordine shop</option>
-            <option>Altro</option>
-          </select>
-        </div>
-        <div class="c-field"><label>Messaggio</label><textarea class="c-textarea" placeholder="La tua domanda o richiesta..."></textarea></div>
-        <button class="c-submit" onclick="alert('Grazie! Ti risponderemo presto.')">Invia messaggio</button>
+        <form id="contactForm" onsubmit="return sendContactMailto(event)">
+          <div class="c-field"><label for="cNome">Nome</label><input id="cNome" type="text" class="c-input" placeholder="Il tuo nome" required></div>
+          <div class="c-field"><label for="cEmail">Email</label><input id="cEmail" type="email" class="c-input" placeholder="tua@email.it" required></div>
+          <div class="c-field"><label for="cOggetto">Oggetto</label>
+            <select id="cOggetto" class="c-input" style="cursor:pointer">
+              <option>Informazioni sui festival</option>
+              <option>Iscrizione MTP27</option>
+              <option>Iscrizione Brutia</option>
+              <option>Ordine shop</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div class="c-field"><label for="cMessaggio">Messaggio</label><textarea id="cMessaggio" class="c-textarea" placeholder="La tua domanda o richiesta..." required></textarea></div>
+          <button class="c-submit" type="submit">Invia messaggio</button>
+        </form>
       </div>
     </div>
   </section>
@@ -2027,14 +2056,14 @@
 
   <!-- PAGE: PRIVACY -->
   <div class="page" id="page-privacy">
-  <section style="padding:100px 5%;max-width:1000px;margin:0 auto;background:#fff">
-    <h1 style="font-family:'Kalam',cursive;font-size:2.5rem;font-weight:700;color:#2d0060;margin-bottom:30px">Informativa sulla Privacy</h1>
+  <section class="privacy-section">
+    <h1>Informativa sulla Privacy</h1>
 
     <div style="font-size:0.95rem;line-height:1.8;color:#333">
       <p style="margin-bottom:20px"><strong>Titolare del Trattamento:</strong> Peper Bruzia ASD<br>
         <strong>Codice fiscale:</strong> 98138770783</p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">1. Dati Personali Trattati</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">1. Dati Personali Trattati</h3>
       <p style="margin-bottom:15px">Nel contesto dell'iscrizione ai nostri eventi, trattiamo i seguenti dati personali:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li>Nome e cognome</li>
@@ -2047,7 +2076,7 @@
         <li>Foto e video dell'evento (solo se autorizzato)</li>
       </ul>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">2. Finalità del Trattamento</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">2. Finalità del Trattamento</h3>
       <p style="margin-bottom:15px">I dati personali sono trattati per le seguenti finalità:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li>Gestione e perfezionamento delle iscrizioni agli eventi</li>
@@ -2057,7 +2086,7 @@
         <li>Conformità a obblighi legali</li>
       </ul>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">3. Base Giuridica</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">3. Base Giuridica</h3>
       <p style="margin-bottom:15px">Il trattamento dei dati si basa su:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li><strong>Contratto:</strong> Necessario per l'esecuzione del contratto di iscrizione all'evento</li>
@@ -2065,7 +2094,7 @@
         <li><strong>Obblighi legali:</strong> Per il rispetto di norme fiscali e amministrative</li>
       </ul>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">4. Periodo di Conservazione</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">4. Periodo di Conservazione</h3>
       <p style="margin-bottom:15px">I dati personali saranno conservati per il periodo necessario a:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li>Completare l'iscrizione e la gestione dell'evento</li>
@@ -2074,7 +2103,7 @@
       </ul>
       <p style="margin-bottom:15px">Dopo questo periodo, i dati saranno cancellati o anonimizzati, salvo obbligo di legge.</p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">5. Diritti dell'Interessato</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">5. Diritti dell'Interessato</h3>
       <p style="margin-bottom:15px">Ai sensi del GDPR 679/2016, hai diritto di:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li><strong>Diritto di accesso:</strong> Ottenere conferma del trattamento e accesso ai dati</li>
@@ -2084,9 +2113,9 @@
         <li><strong>Diritto di portabilità:</strong> Ricevere i dati in formato strutturato</li>
         <li><strong>Diritto di opposizione:</strong> Opporsi al trattamento in determinati casi</li>
       </ul>
-      <p style="margin-bottom:15px">Per esercitare questi diritti, contattaci a <a href="mailto:pepertango@gmail.com" style="color:#7b2ff7">pepertango@gmail.com</a></p>
+      <p style="margin-bottom:15px">Per esercitare questi diritti, contattaci a <a href="mailto:pepertango@gmail.com" style="color:var(--accent)">pepertango@gmail.com</a></p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">6. Comunicazione a Terzi</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">6. Comunicazione a Terzi</h3>
       <p style="margin-bottom:15px">I dati personali possono essere comunicati a:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li>Fornitori di servizi essenziali per l'evento (strutture, catering, etc.)</li>
@@ -2094,7 +2123,7 @@
         <li>Fornitori di servizi di pagamento e amministrativi</li>
       </ul>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">7. Foto e Video</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">7. Foto e Video</h3>
       <p style="margin-bottom:15px">L'autorizzazione alla pubblicazione di foto e video è <strong>separata e facoltativa</strong>. Le foto e i video saranno utilizzati esclusivamente per:</p>
       <ul style="margin-bottom:15px;margin-left:20px">
         <li>Pubblicazione sui canali ufficiali di Pepertango (sito web, social media)</li>
@@ -2102,18 +2131,18 @@
       </ul>
       <p style="margin-bottom:15px">Puoi revocare questo consenso in qualsiasi momento contattandoci.</p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">8. Sicurezza dei Dati</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">8. Sicurezza dei Dati</h3>
       <p style="margin-bottom:15px">Utilizziamo misure tecniche e organizzative appropriate per proteggere i tuoi dati da accesso non autorizzato, alterazione o perdita. Tuttavia, nessun metodo di trasmissione su Internet è 100% sicuro.</p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">9. Contatti</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">9. Contatti</h3>
       <p style="margin-bottom:15px">Per domande su questa informativa o per esercitare i tuoi diritti, contatta:</p>
       <p style="margin-bottom:15px">
-        <strong>Email:</strong> <a href="mailto:pepertango@gmail.com" style="color:#7b2ff7">pepertango@gmail.com</a><br>
+        <strong>Email:</strong> <a href="mailto:pepertango@gmail.com" style="color:var(--accent)">pepertango@gmail.com</a><br>
         <strong>Organizzazione:</strong> Peper Bruzia ASD<br>
         <strong>Codice fiscale:</strong> 98138770783
       </p>
 
-      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:#2d0060;margin-top:30px;margin-bottom:15px">10. Aggiornamenti</h3>
+      <h3 style="font-family:'Kalam',cursive;font-size:1.4rem;color:var(--fg);margin-top:30px;margin-bottom:15px">10. Aggiornamenti</h3>
       <p style="margin-bottom:15px">Questa informativa è stata aggiornata il <strong>17 novembre 2026</strong>. Ci riserviamo il diritto di aggiornare questa pagina in qualsiasi momento per riflettere cambiamenti nelle nostre pratiche di privacy.</p>
 
       <p style="margin-top:40px;padding:20px;background:#f0f0f0;border-radius:8px;font-size:0.9rem;color:#555">
@@ -2137,15 +2166,15 @@
       <div class="footer-cols">
         <div class="fc-col">
           <div class="fc-title">Festival</div>
-          <a href="#mtp27">Maratona Tango Piccante</a>
+          <a href="#mtp27" onclick="showPage('mtp27');return false;">Maratona Tango Piccante</a>
           <a href="https://brutiatangofest27.pepertango.com/">Brutia Tango Fest 2027</a>
         </div>
         
         <div class="fc-col">
           <div class="fc-title">Contatti</div>
           <a href="mailto:pepertango@gmail.com">pepertango@gmail.com</a>
-          <a href="#shop">Shop</a>
-                    <a href="mailto:pepertango@gmail.com">Scrivici</a>
+          <!-- SHOP_ENABLED: restore <a href="#shop" onclick="showPage('shop');return false;">Shop</a> -->
+          <a href="#contatti" onclick="showPage('contatti');return false;">Scrivici</a>
         </div>
       </div>
     </div>
@@ -2213,20 +2242,127 @@
     }, { threshold: 0.07 });
     document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
+    /* SHOP_ENABLED: set true to restore the shop view and nav links */
+    var SHOP_ENABLED = false;
+
+    function sendContactMailto(ev) {
+      ev.preventDefault();
+      var nome = (document.getElementById('cNome') || {}).value || '';
+      var email = (document.getElementById('cEmail') || {}).value || '';
+      var oggetto = (document.getElementById('cOggetto') || {}).value || 'Messaggio dal sito';
+      var messaggio = (document.getElementById('cMessaggio') || {}).value || '';
+      var body = 'Nome: ' + nome + '\nEmail: ' + email + '\n\n' + messaggio;
+      window.location.href = 'mailto:pepertango@gmail.com?subject=' + encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(body);
+      return false;
+    }
+
+    function resolvePage(name) {
+      name = (name || 'home').replace(/^#/, '');
+      if (name === 'shop' && !SHOP_ENABLED) return 'home';
+      if (!document.getElementById('page-' + name)) return 'home';
+      return name;
+    }
+
+    function rewriteEmbeddedLinks(root) {
+      root.querySelectorAll('a[href]').forEach(function(a) {
+        var href = a.getAttribute('href') || '';
+        if (/maratona\.html/i.test(href) || href === '#mtp27') {
+          a.setAttribute('href', '#mtp27');
+          a.addEventListener('click', function(ev) { ev.preventDefault(); showPage('mtp27'); });
+        } else if (/pepertango\.com\/?#shop/i.test(href) || href === '#shop') {
+          if (!SHOP_ENABLED) {
+            a.style.display = 'none';
+          } else {
+            a.setAttribute('href', '#shop');
+            a.addEventListener('click', function(ev) { ev.preventDefault(); showPage('shop'); });
+          }
+        } else if (/^https?:\/\/(www\.)?pepertango\.com\/?$/i.test(href) || href === 'https://pepertango.com' || href === 'index.html') {
+          a.setAttribute('href', '#home');
+          a.addEventListener('click', function(ev) { ev.preventDefault(); showPage('home'); });
+        } else if (/brutiatangofest27\.pepertango\.com/i.test(href)) {
+          a.setAttribute('target', '_top');
+          a.setAttribute('rel', 'noopener');
+        }
+      });
+    }
+
+    function scopeEmbeddedCss(css) {
+      return css
+        .replace(/:root\b/g, '.embed-body')
+        .replace(/(^|}|,)\s*html\b/g, '$1 .embed-body')
+        .replace(/(^|}|,)\s*body\b/g, '$1 .embed-body');
+    }
+
+    function embedRemotePage(container) {
+      if (!container) return Promise.resolve();
+      if (container.dataset.loaded === '1') return Promise.resolve();
+      if (container._embedPromise) return container._embedPromise;
+      var src = container.getAttribute('data-embed-src');
+      container._embedPromise = fetch(src).then(function(r) { return r.text(); }).then(function(html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var css = '';
+        doc.querySelectorAll('style').forEach(function(s) { css += s.textContent + '\n'; });
+        var styleEl = document.createElement('style');
+        styleEl.textContent = '@scope (#' + container.id + ') {\n' + scopeEmbeddedCss(css) + '\n}';
+        container.appendChild(styleEl);
+
+        var bodyWrap = document.createElement('div');
+        bodyWrap.className = 'embed-body';
+        bodyWrap.innerHTML = doc.body.innerHTML;
+        /* Drop inner chrome that would duplicate the site navbar/footer */
+        bodyWrap.querySelectorAll('header, .top, footer').forEach(function(el) { el.remove(); });
+        rewriteEmbeddedLinks(bodyWrap);
+        container.appendChild(bodyWrap);
+
+        doc.querySelectorAll('script').forEach(function(oldScript) {
+          var s = document.createElement('script');
+          s.textContent = oldScript.textContent;
+          container.appendChild(s);
+        });
+        container.dataset.loaded = '1';
+      }).catch(function() {
+        container.innerHTML = '<p style="padding:40px 5%;font-family:Patrick Hand,cursive">Impossibile caricare questa sezione. <a href="' + src + '">Apri la pagina</a></p>';
+      });
+      return container._embedPromise;
+    }
+
+    function revealActivePage(target) {
+      if (!target) return;
+      target.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('visible');
+      });
+    }
+
     /* ---- Virtual pages ---- */
     function showPage(name) {
+      name = resolvePage(name);
       document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
       var target = document.getElementById('page-' + name);
       if (target) { target.classList.add('active'); }
       window.scrollTo(0, 0);
-      /* highlight active nav link */
+      var hash = name === 'home' ? '' : '#' + name;
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + hash);
       document.querySelectorAll('.nav-links a[data-page]').forEach(function(a) {
         a.style.background = a.dataset.page === name ? 'var(--accent)' : '';
         a.style.color = a.dataset.page === name ? '#fff' : '';
       });
+      var embed = target && target.querySelector('.embed-page');
+      var ready = embed ? embedRemotePage(embed) : Promise.resolve();
+      ready.then(function() { revealActivePage(target); });
     }
-    /* init: active nav highlight for home */
-    document.addEventListener('DOMContentLoaded', function() { showPage('home'); });
+
+    window.addEventListener('hashchange', function() {
+      showPage(location.hash.replace('#', '') || 'home');
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!SHOP_ENABLED) document.body.classList.add('shop-disabled');
+      showPage(location.hash.replace('#', '') || 'home');
+      embedRemotePage(document.getElementById('embed-home'));
+      embedRemotePage(document.getElementById('embed-mtp27'));
+    });
   </script>
 
   <!-- ============================================================
@@ -2459,8 +2595,10 @@
        SHOP SCRIPTS
   ============================================================ -->
   <!-- ?v= forza il browser a scaricare la versione nuova dopo ogni modifica -->
+  <!-- SHOP_ENABLED: uncomment these scripts when re-enabling the shop
   <script src="shop-products.js?v=20260716g"></script>
   <script src="shop-cart.js?v=20260716g"></script>
+  -->
 
   <!-- ============================================================
        HERO — animazione titolo (GSAP + SplitText)

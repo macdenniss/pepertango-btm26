@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagina non trovata — PeperTango</title>
+  <link rel="icon" type="image/png" href="logo_pepertango.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root { --fg: #2d2d2d; --accent: #ff4d4d; --bg: #fffdf5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Patrick Hand', cursive;
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .card {
+      width: min(520px, 100%);
+      background: #fff;
+      border: 3px solid var(--fg);
+      border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+      box-shadow: 8px 8px 0 0 var(--fg);
+      padding: 36px 28px 32px;
+      text-align: center;
+    }
+    img { height: 72px; width: auto; margin: 0 auto 18px; display: block; }
+    h1 {
+      font-family: 'Kalam', cursive;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    p { font-size: 1.1rem; line-height: 1.5; color: rgba(45,45,45,.75); margin-bottom: 24px; }
+    a.home {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 12px 28px;
+      border: 2px solid var(--fg);
+      border-radius: 8px 60px 8px 60px / 60px 8px 60px 8px;
+      box-shadow: 3px 3px 0 0 var(--fg);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="logo_pepertango.png" alt="PeperTango">
+    <h1>Pagina <em>non trovata</em></h1>
+    <p>Questa pagina non esiste o è stata spostata. Torna alla home per scoprire i festival PeperTango.</p>
+    <a class="home" href="./">Torna alla Home</a>
+  </main>
+</body>
+</html>

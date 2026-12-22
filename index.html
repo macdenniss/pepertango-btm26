@@ -90,7 +90,7 @@
     .nav-links li { display: flex; align-items: center; }
     .nav-links a {
       font-family: 'Kalam', cursive;
-      font-size: 17px; font-weight: 700; color: #ffffff;
+      font-size: 17px; font-weight: 700; color: #222222;
       padding: 0 18px; height: 88px;
       display: flex; align-items: center;
       transition: background 0.15s, color 0.15s;
@@ -101,6 +101,8 @@
       color: #fff;
     }
     /* Shop link evidenziato: verde brillante, grande, lampeggiante */
+    .nav-links a[data-page="mtp27"] { color:#8b0000; }
+    .nav-links a[href*="brutiatangofest"] { color:#0b2a5b; }
     .nav-links a[data-page="shop"] {
       font-size: 24px;
       font-weight: 700;

@@ -6,6 +6,9 @@
   <title>PeperTango — Maratona Tango Piccante &amp; Brutia Tango Fest 2027</title>
   <meta name="description" content="Peper Bruzia ASD organizza Maratona Tango Piccante a Maratea e Brutia Tango Fest 2027 al BV President Hotel di Rende (CS), con Gianpiero Galdi e Lorena Tarantino.">
   <link rel="canonical" href="https://www.pepertango.com/">
+  <link rel="alternate" hreflang="it" href="https://www.pepertango.com/">
+  <link rel="alternate" hreflang="en" href="https://www.pepertango.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.pepertango.com/">
   <link rel="icon" type="image/png" href="logo_pepertango.png">
   <meta property="og:title" content="PeperTango — Maratona Tango Piccante &amp; Brutia Tango Fest 2027">
   <meta property="og:description" content="Peper Bruzia ASD organizza Maratona Tango Piccante a Maratea e Brutia Tango Fest 2027 al BV President Hotel di Rende (CS), con Gianpiero Galdi e Lorena Tarantino.">
@@ -87,6 +90,7 @@
     }
     .nav-links {
       display: flex; gap: 0; list-style: none; height: 100%;
+      margin-left: auto;
     }
     .nav-links li { display: flex; align-items: center; }
     .nav-links a {
@@ -1316,6 +1320,19 @@
     /* ============================================================
        HAMBURGER MENU
     ============================================================ */
+    .lang-switch {
+      display: flex; align-items: center; gap: 6px;
+      margin-left: 8px; margin-right: 4px;
+      font-family: 'Kalam', cursive; font-weight: 700; font-size: 15px;
+      white-space: nowrap;
+    }
+    .lang-switch a { color: #222; padding: 4px 2px; }
+    .lang-switch a[aria-current="true"] { color: var(--accent); }
+    .lang-switch span { color: rgba(34,34,34,.45); }
+    .nav-drawer .lang-switch { margin: 0; padding: 16px 5%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-drawer .lang-switch a { color: #fff; font-size: 18px; }
+    .nav-drawer .lang-switch a[aria-current="true"] { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav-drawer .lang-switch span { color: rgba(255,255,255,.45); }
     .nav-hamburger {
       display: none;
       flex-direction: column; justify-content: center; align-items: center;
@@ -1366,6 +1383,8 @@
       .nav-brand img { height: 44px; }
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
+      nav > .lang-switch { display: none; }
+      .lang-switch { margin-left: auto; }
 
       /* HERO */
       .hero-legacy {
@@ -1893,6 +1912,11 @@
       <li><a href="#" onclick="showPage('contatti');return false;" data-page="contatti">Contatti</a></li>
       <li><a href="#" onclick="showPage('privacy');return false;" data-page="privacy">Privacy</a></li>
     </ul>
+    <div class="lang-switch" aria-label="Lingua">
+      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+    </div>
     <button class="nav-hamburger" id="navHamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -1903,6 +1927,11 @@
     <a href="https://brutiatangofest27.pepertango.com/">Brutia Tango Fest</a>
     <a href="#" onclick="showPage('contatti');toggleMenu();return false;">Contatti</a>
     <a href="#" onclick="showPage('privacy');toggleMenu();return false;">Privacy</a>
+    <div class="lang-switch" aria-label="Lingua">
+      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+    </div>
   </div>
 
   <main id="contenuto">
@@ -2331,6 +2360,12 @@
     }
 
     /* ---- Virtual pages ---- */
+    function updateLangLinks() {
+      var hash = location.hash || '';
+      document.querySelectorAll('[data-lang="it"]').forEach(function(a) { a.setAttribute('href', '/' + hash); });
+      document.querySelectorAll('[data-lang="en"]').forEach(function(a) { a.setAttribute('href', '/en/' + hash); });
+    }
+
     function showPage(name) {
       name = resolvePage(name);
       document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
@@ -2343,6 +2378,7 @@
         a.style.background = a.dataset.page === name ? 'var(--accent)' : '';
         a.style.color = a.dataset.page === name ? '#fff' : '';
       });
+      updateLangLinks();
       var embed = target && target.querySelector('.embed-page');
       var ready = embed ? embedRemotePage(embed) : Promise.resolve();
       ready.then(function() { revealActivePage(target); });

@@ -85,6 +85,12 @@
   .cifra .num{font-family:"Caveat",cursive;font-weight:700;font-size:56px;line-height:1;color:var(--blu)}
   .cifra .lab{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio)}
   @media(max-width:560px){.cifra{min-width:70px;padding:10px 6px 8px}.cifra .num{font-size:40px}.cifre{gap:10px}}
+  @media(max-width:400px){
+    .cifre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .cifra{min-width:0;padding:8px 2px 6px}
+    .cifra .num{font-size:32px}
+    .cifra .lab{font-size:11px;letter-spacing:.03em}
+  }
 
   /* ---------- sezioni ---------- */
   section{max-width:1240px;margin:0 auto;padding:72px 20px}

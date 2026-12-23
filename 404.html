@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pagina non trovata — PeperTango</title>
-  <link rel="icon" type="image/png" href="logo_pepertango.png">
+  <link rel="icon" type="image/png" href="/logo_pepertango.png">
+  <link rel="alternate" hreflang="it" href="https://www.pepertango.com/404.html">
+  <link rel="alternate" hreflang="en" href="https://www.pepertango.com/en/404.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.pepertango.com/404.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script>
+    if (/^\/en(\/|$)/.test(location.pathname)) document.documentElement.lang = 'en';
+  </script>
   <style>
     :root { --fg: #2d2d2d; --accent: #ff4d4d; --bg: #fffdf5; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,14 +57,43 @@
       border-radius: 8px 60px 8px 60px / 60px 8px 60px 8px;
       box-shadow: 3px 3px 0 0 var(--fg);
     }
+    .lang-switch {
+      margin-top: 18px;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .lang-switch a { color: var(--fg); text-decoration: none; padding: 0 4px; }
+    .lang-switch a[aria-current="true"] { color: var(--accent); }
+    .en-only { display: none; }
+    html[lang="en"] .it-only { display: none; }
+    html[lang="en"] .en-only { display: block; }
+    html[lang="en"] a.home.en-only { display: inline-block; }
   </style>
 </head>
 <body>
   <main class="card">
-    <img src="logo_pepertango.png" alt="PeperTango">
-    <h1>Pagina <em>non trovata</em></h1>
-    <p>Questa pagina non esiste o è stata spostata. Torna alla home per scoprire i festival PeperTango.</p>
-    <a class="home" href="./">Torna alla Home</a>
+    <img src="/logo_pepertango.png" alt="PeperTango">
+    <div class="it-only">
+      <h1>Pagina <em>non trovata</em></h1>
+      <p>Questa pagina non esiste o è stata spostata. Torna alla home per scoprire i festival PeperTango.</p>
+      <a class="home" href="/">Torna alla Home</a>
+    </div>
+    <div class="en-only">
+      <h1>Page <em>not found</em></h1>
+      <p>This page does not exist or has been moved. Go back home to discover the PeperTango festivals.</p>
+      <a class="home en-only" href="/en/">Back to Home</a>
+    </div>
+    <div class="lang-switch" aria-label="Language">
+      <a href="/" hreflang="it" lang="it" id="langIt">IT</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" id="langEn">EN</a>
+    </div>
   </main>
+  <script>
+    var english = document.documentElement.lang === 'en';
+    document.getElementById(english ? 'langEn' : 'langIt').setAttribute('aria-current', 'true');
+    if (english) document.title = 'Page not found — PeperTango';
+  </script>
 </body>
 </html>

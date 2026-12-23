@@ -7,6 +7,10 @@
 <link rel="icon" href="data:,">
 <title>Maratona Tango Piccante 2027 — Maratea, 10–13 giugno</title>
 <meta name="description" content="Maratona Tango Piccante: 10–13 giugno 2027 al Grand Hotel Pianeta Maratea. Apertura registrazioni 21 febbraio 2027 alle ore 20:00.">
+<link rel="canonical" href="https://www.pepertango.com/maratona.html">
+<link rel="alternate" hreflang="it" href="https://www.pepertango.com/maratona.html">
+<link rel="alternate" hreflang="en" href="https://www.pepertango.com/en/maratona.html">
+<link rel="alternate" hreflang="x-default" href="https://www.pepertango.com/maratona.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Luckiest+Guy&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -39,6 +43,10 @@
   nav a:hover{color:var(--verde-chiaro)}
   nav a.shop{color:var(--verde-chiaro)}
   nav a.attivo{background:var(--rosso);color:#fff}
+  .lang-switch{display:flex;align-items:center;gap:6px;padding:0 8px;color:#fff;font-family:"Caveat",cursive;font-weight:700;font-size:20px}
+  .lang-switch a{padding:0 2px;min-height:44px}
+  .lang-switch a[aria-current="true"]{color:var(--verde-chiaro)}
+  .lang-switch span{color:rgba(255,255,255,.45)}
   @media(max-width:900px){nav a.nascondi{display:none} nav a{padding:0 10px;font-size:19px}}
   @media(max-width:640px){.barra{padding:0 10px}.logo{font-size:22px}nav{min-width:0}nav a{padding:0 7px;font-size:17px}}
 
@@ -165,6 +173,11 @@
       <a class="attivo" href="#inizio" aria-current="page">Maratona Tango Piccante</a>
       <a class="nascondi" href="https://brutiatangofest27.pepertango.com/" target="_top" rel="noopener">Brutia Tango Fest</a>
       <a class="nascondi" href="mailto:pepertango@gmail.com">Contatti</a>
+      <span class="lang-switch" aria-label="Lingua">
+        <a href="/maratona.html" hreflang="it" lang="it" aria-current="true">IT</a>
+        <span aria-hidden="true">|</span>
+        <a href="/en/maratona.html" hreflang="en" lang="en">EN</a>
+      </span>
     </nav>
   </div>
 </header>

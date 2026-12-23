@@ -43,12 +43,14 @@
   nav a:hover{color:var(--verde-chiaro)}
   nav a.shop{color:var(--verde-chiaro)}
   nav a.attivo{background:var(--rosso);color:#fff}
-  .lang-switch{display:flex;align-items:center;gap:6px;padding:0 8px;color:#fff;font-family:"Caveat",cursive;font-weight:700;font-size:20px}
-  .lang-switch a{padding:0 2px;min-height:44px}
-  .lang-switch a[aria-current="true"]{color:var(--verde-chiaro)}
-  .lang-switch span{color:rgba(255,255,255,.45)}
+  .lang-switch{display:inline-flex;align-items:center;white-space:nowrap;background:#171717;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px;margin-left:8px;padding:3px;font-family:"Nunito",sans-serif;font-size:14px;font-weight:800}
+  nav .lang-switch a{color:#fff;border-radius:999px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;text-decoration:none;font-family:"Nunito",sans-serif;font-size:14px}
+  nav .lang-switch a:hover{color:#fff;background:rgba(255,255,255,.14)}
+  nav .lang-switch a[aria-current="true"]{background:#ffd34f;color:#2d2d2d}
+  .lang-flag{font-size:22px;line-height:1}
+  .lang-divider{color:rgba(255,255,255,.55);font-size:16px;padding:0 1px}
   @media(max-width:900px){nav a.nascondi{display:none} nav a{padding:0 10px;font-size:19px}}
-  @media(max-width:640px){.barra{padding:0 10px}.logo{font-size:22px}nav{min-width:0}nav a{padding:0 7px;font-size:17px}}
+  @media(max-width:640px){.barra{padding:0 10px}.logo{font-size:22px}nav{min-width:0}nav a{padding:0 7px;font-size:17px}nav a.attivo{display:none}}
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;background:var(--blu-scuro)}
@@ -174,9 +176,9 @@
       <a class="nascondi" href="https://brutiatangofest27.pepertango.com/en/" target="_top" rel="noopener">Brutia Tango Fest</a>
       <a class="nascondi" href="mailto:pepertango@gmail.com">Contact</a>
       <span class="lang-switch" aria-label="Language">
-        <a href="/maratona.html" hreflang="it" lang="it">IT</a>
-        <span aria-hidden="true">|</span>
-        <a href="/en/maratona.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="/maratona.html" hreflang="it" lang="it"><span class="lang-flag" aria-hidden="true">🇮🇹</span><span>IT</span></a>
+        <span class="lang-divider" aria-hidden="true">|</span>
+        <a href="/en/maratona.html" hreflang="en" lang="en" aria-current="true"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>EN</span></a>
       </span>
     </nav>
   </div>

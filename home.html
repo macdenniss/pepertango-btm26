@@ -18,6 +18,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Nunito,system-ui,sans-serif;background:#fff7e8;color:#2a2521;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.lang-bar{display:flex;justify-content:flex-end;padding:10px 16px 0}
+.lang-switch{display:inline-flex;align-items:center;background:#1c1c1c;border:2px solid #2a2521;border-radius:999px;padding:3px;box-shadow:2px 2px 0 #2a2521}
+.lang-switch a{color:#fff;text-decoration:none;border-radius:999px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;font-weight:800;font-size:14px}
+.lang-switch a[aria-current="true"]{background:#ffd34f;color:#2a2521}
+.lang-flag{font-size:22px;line-height:1}
+.lang-divider{color:rgba(255,255,255,.55);padding:0 1px}
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
 :root{--rosso:#8c1218;--peperoncino:#e23b3b;--blu:#123a6d;--verde:#1d7a3a;--crema:#fff7e8;--inchiostro:#2a2521}
@@ -99,6 +105,7 @@ footer a{color:var(--verde);font-weight:800}
 </style>
 </head>
 <body id="top">
+<div class="lang-bar"><div class="lang-switch" aria-label="Lingua"><a href="/home.html" hreflang="it" lang="it" aria-current="true"><span class="lang-flag" aria-hidden="true">🇮🇹</span><span>IT</span></a><span class="lang-divider" aria-hidden="true">|</span><a href="/en/home.html" hreflang="en" lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>EN</span></a></div></div>
 
 
 

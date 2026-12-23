@@ -1321,18 +1321,38 @@
        HAMBURGER MENU
     ============================================================ */
     .lang-switch {
-      display: flex; align-items: center; gap: 6px;
-      margin-left: 8px; margin-right: 4px;
-      font-family: 'Kalam', cursive; font-weight: 700; font-size: 15px;
+      display: inline-flex; align-items: center;
       white-space: nowrap;
+      background: #1c1c1c;
+      border: 2px solid #2d2d2d;
+      border-radius: 999px;
+      min-height: 44px;
+      margin-left: 10px; margin-right: 4px;
+      padding: 3px;
+      font-family: 'Kalam', cursive; font-weight: 700; font-size: 14px;
+      box-shadow: 2px 2px 0 #2d2d2d;
     }
-    .lang-switch a { color: #222; padding: 4px 2px; }
-    .lang-switch a[aria-current="true"] { color: var(--accent); }
-    .lang-switch span { color: rgba(34,34,34,.45); }
-    .nav-drawer .lang-switch { margin: 0; padding: 16px 5%; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .nav-drawer .lang-switch a { color: #fff; font-size: 18px; }
-    .nav-drawer .lang-switch a[aria-current="true"] { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-    .nav-drawer .lang-switch span { color: rgba(255,255,255,.45); }
+    .lang-switch a {
+      color: #fff; text-decoration: none;
+      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 36px; padding: 0 10px;
+    }
+    .lang-switch a:hover { background: rgba(255,255,255,.14); color: #fff; }
+    .lang-switch a[aria-current="true"] { background: #ffd34f; color: #2d2d2d; }
+    .lang-flag { font-size: 22px; line-height: 1; }
+    .lang-divider { color: rgba(255,255,255,.55); font-size: 16px; padding: 0 1px; }
+    .nav-drawer .lang-switch {
+      margin: 16px 5% 18px; align-self: flex-start;
+      border-color: rgba(255,255,255,.4); box-shadow: none;
+    }
+    .nav-drawer .lang-switch a {
+      display: inline-flex; padding: 0 10px; border-bottom: 0;
+      font-size: 15px; color: #fff; background: transparent;
+    }
+    .nav-drawer .lang-switch a:hover,
+    .nav-drawer .lang-switch a:active { background: rgba(255,255,255,.14); color: #fff; }
+    .nav-drawer .lang-switch a[aria-current="true"] { background: #ffd34f; color: #2d2d2d; }
     .nav-hamburger {
       display: none;
       flex-direction: column; justify-content: center; align-items: center;
@@ -1913,9 +1933,9 @@
       <li><a href="#" onclick="showPage('privacy');return false;" data-page="privacy">Privacy</a></li>
     </ul>
     <div class="lang-switch" aria-label="Lingua">
-      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a>
-      <span aria-hidden="true">|</span>
-      <a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true"><span class="lang-flag" aria-hidden="true">🇮🇹</span><span>IT</span></a>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>EN</span></a>
     </div>
     <button class="nav-hamburger" id="navHamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -1928,21 +1948,21 @@
     <a href="#" onclick="showPage('contatti');toggleMenu();return false;">Contatti</a>
     <a href="#" onclick="showPage('privacy');toggleMenu();return false;">Privacy</a>
     <div class="lang-switch" aria-label="Lingua">
-      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a>
-      <span aria-hidden="true">|</span>
-      <a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+      <a href="/" hreflang="it" lang="it" data-lang="it" aria-current="true"><span class="lang-flag" aria-hidden="true">🇮🇹</span><span>IT</span></a>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>EN</span></a>
     </div>
   </div>
 
   <main id="contenuto">
   <!-- PAGE: HOME -->
   <div class="page active" id="page-home">
-    <div class="embed-page" id="embed-home" data-embed-src="home.html?v=20261223"></div>
+    <div class="embed-page" id="embed-home" data-embed-src="home.html?v=20261223c"></div>
   </div><!-- /page-home -->
 
   <!-- PAGE: MTP27 -->
   <div class="page" id="page-mtp27">
-    <div class="embed-page" id="embed-mtp27" data-embed-src="maratona.html?v=20261223b"></div>
+    <div class="embed-page" id="embed-mtp27" data-embed-src="maratona.html?v=20261223c"></div>
   </div><!-- /page-mtp27 -->
 
   <!-- PAGE: SHOP -->
@@ -2334,7 +2354,7 @@
         bodyWrap.className = 'embed-body';
         bodyWrap.innerHTML = doc.body.innerHTML;
         /* Drop inner chrome that would duplicate the site navbar/footer */
-        bodyWrap.querySelectorAll('header, .top, footer').forEach(function(el) { el.remove(); });
+        bodyWrap.querySelectorAll('header, .top, footer, .lang-bar').forEach(function(el) { el.remove(); });
         rewriteEmbeddedLinks(bodyWrap);
         container.appendChild(bodyWrap);
 

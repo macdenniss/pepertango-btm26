@@ -58,13 +58,25 @@
       box-shadow: 3px 3px 0 0 var(--fg);
     }
     .lang-switch {
+      display: inline-flex; align-items: center;
       margin-top: 18px;
+      background: #1c1c1c;
+      border: 2px solid var(--fg);
+      border-radius: 999px;
+      padding: 3px;
       font-family: 'Kalam', cursive;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 14px;
+      box-shadow: 2px 2px 0 var(--fg);
     }
-    .lang-switch a { color: var(--fg); text-decoration: none; padding: 0 4px; }
-    .lang-switch a[aria-current="true"] { color: var(--accent); }
+    .lang-switch a {
+      color: #fff; text-decoration: none; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 36px; padding: 0 10px;
+    }
+    .lang-switch a[aria-current="true"] { background: #ffd34f; color: var(--fg); }
+    .lang-flag { font-size: 22px; line-height: 1; }
+    .lang-divider { color: rgba(255,255,255,.55); padding: 0 1px; }
     .en-only { display: none; }
     html[lang="en"] .it-only { display: none; }
     html[lang="en"] .en-only { display: block; }
@@ -84,10 +96,10 @@
       <p>This page does not exist or has been moved. Go back home to discover the PeperTango festivals.</p>
       <a class="home en-only" href="/en/">Back to Home</a>
     </div>
-    <div class="lang-switch" aria-label="Language">
-      <a href="/" hreflang="it" lang="it" id="langIt">IT</a>
-      <span aria-hidden="true">|</span>
-      <a href="/en/" hreflang="en" lang="en" id="langEn">EN</a>
+    <div class="lang-switch" aria-label="Lingua">
+      <a href="/" hreflang="it" lang="it" id="langIt"><span class="lang-flag" aria-hidden="true">🇮🇹</span><span>IT</span></a>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" id="langEn"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>EN</span></a>
     </div>
   </main>
   <script>
